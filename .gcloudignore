@@ -1,0 +1,11 @@
+# Controls what gets uploaded to Cloud Build (overrides .gitignore).
+# corehive.db is intentionally NOT listed so the seeded snapshot ships.
+venv/
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.example
+.git/
+.claude/
+scratchpad/

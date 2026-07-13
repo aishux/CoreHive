@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Admin — CoreHive{% endblock %}
+{% block content %}
+<h1 class="page-title">Team members</h1>
+{% if msg %}<div class="flash">{{ msg }}</div>{% endif %}
+<div class="grid-2">
+  <div class="card">
+    <h2>Add a member</h2>
+    <form method="post">
+      <input type="hidden" name="action" value="add">
+      <label>Name</label><input name="name" required>
+      <label>Email</label><input name="email" type="email">
+      <label>Phone</label><input name="phone">
+      <label>Slack username</label><input name="slack_username" required
+        placeholder="e.g. aishu — must match their Slack handle">
+      <label>Password</label><input name="password" required minlength="4">
+      <button type="submit">Add member</button>
+    </form>
+  </div>
+  <div class="card">
+    <h2>Members</h2>
+    <table class="list">
+      <thead><tr><th>Name</th><th>Slack</th><th>Email</th><th>Phone</th><th></th></tr></thead>
+      <tbody>
+      {% for u in users %}
+        <tr>
+          <td>{{ u.name }}{% if u.is_admin %} <span class="tag matched">admin</span>{% endif %}</td>
+          <td>@{{ u.slack_username }}</td>
+          <td>{{ u.email or "—" }}</td>
+          <td>{{ u.phone or "—" }}</td>
+          <td class="row-actions">
+            <form method="post" class="inline">
+              <input type="hidden" name="action" value="reset">
+              <input type="hidden" name="user_id" value="{{ u.id }}">
+              <input name="password" placeholder="new password" minlength="4" required class="mini">
+              <button class="mini-btn">Reset</button>
+            </form>
+            {% if not u.is_admin %}
+            <form method="post" class="inline"
+                  onsubmit="return confirm('Remove {{ u.name }}?')">
+              <input type="hidden" name="action" value="delete">
+              <input type="hidden" name="user_id" value="{{ u.id }}">
+              <button class="mini-btn danger">Remove</button>
+            </form>
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

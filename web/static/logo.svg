@@ -1,0 +1,57 @@
+<svg viewBox="0 0 300 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CoreHive logo">
+  <defs>
+    <linearGradient id="ch-center" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FBB944"/>
+      <stop offset="1" stop-color="#F59200"/>
+    </linearGradient>
+    <path id="ch-hex" d="M42 0 L21 36.37 L-21 36.37 L-42 0 L-21 -36.37 L21 -36.37 Z"/>
+    <clipPath id="ch-bee-body">
+      <ellipse cx="0" cy="0" rx="16" ry="11"/>
+    </clipPath>
+  </defs>
+
+  <!-- outer honeycomb cells -->
+  <g fill="#FDF1D0" stroke="#F5A623" stroke-width="7" stroke-linejoin="round">
+    <use href="#ch-hex" transform="translate(150,65.3)"/>
+    <use href="#ch-hex" transform="translate(219,105.2)"/>
+    <use href="#ch-hex" transform="translate(219,184.8)"/>
+    <use href="#ch-hex" transform="translate(150,224.7)"/>
+    <use href="#ch-hex" transform="translate(81,184.8)"/>
+    <use href="#ch-hex" transform="translate(81,105.2)"/>
+  </g>
+
+  <!-- filled center cell -->
+  <use href="#ch-hex" transform="translate(150,145)" fill="url(#ch-center)"
+       stroke="#F59200" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- bee, flying top-right -->
+  <g transform="translate(250,54) rotate(-20)">
+    <!-- flight trail -->
+    <path d="M-70 34 Q-52 40 -40 24 T-14 12" fill="none" stroke="#F5A623"
+          stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1 9" opacity="0.6"/>
+    <!-- wings -->
+    <ellipse cx="-1" cy="-9" rx="10" ry="6.5" fill="#FFFFFF" stroke="#E7A428"
+             stroke-width="1.5" opacity="0.92"/>
+    <ellipse cx="9" cy="-8" rx="8.5" ry="5.5" fill="#FFFFFF" stroke="#E7A428"
+             stroke-width="1.5" opacity="0.88"/>
+    <!-- body -->
+    <ellipse cx="0" cy="0" rx="16" ry="11" fill="#F6A821"/>
+    <g clip-path="url(#ch-bee-body)" fill="#2B2013">
+      <rect x="-13" y="-13" width="5.5" height="26"/>
+      <rect x="-2.5" y="-13" width="5.5" height="26"/>
+      <rect x="8" y="-13" width="5.5" height="26"/>
+    </g>
+    <ellipse cx="0" cy="0" rx="16" ry="11" fill="none" stroke="#2B2013" stroke-width="1.5"/>
+    <!-- head -->
+    <circle cx="-16.5" cy="-1.5" r="6.5" fill="#2B2013"/>
+    <!-- antennae -->
+    <g stroke="#2B2013" stroke-width="1.6" stroke-linecap="round" fill="#2B2013">
+      <path d="M-20 -6 Q-25 -12 -22 -16" fill="none"/>
+      <circle cx="-22" cy="-17" r="1.8"/>
+      <path d="M-15 -7 Q-17 -14 -13 -18" fill="none"/>
+      <circle cx="-12.5" cy="-18.5" r="1.8"/>
+    </g>
+    <!-- stinger -->
+    <path d="M15 0 L23 -1.5 L15 3 Z" fill="#2B2013"/>
+  </g>
+</svg>

@@ -1,0 +1,68 @@
+{
+  "_readme": "Realistic NGO scenario: the 'Riverside Mutual Aid Network' responding to a 5th Street apartment fire and an incoming winter storm, plus ongoing fundraising. Posted as named personas (custom name + avatar via chat:write.customize). 'purpose' fields explain each message and are NOT posted.",
+  "personas": {
+    "maria": { "username": "Maria Lopez", "icon_url": "https://randomuser.me/api/portraits/women/68.jpg", "role": "volunteer coordinator" },
+    "jordan": { "username": "Jordan Riley", "icon_url": "https://randomuser.me/api/portraits/men/32.jpg", "role": "community member" },
+    "priya": { "username": "Priya Shah", "icon_url": "https://randomuser.me/api/portraits/women/44.jpg", "role": "fundraising lead" },
+    "sam": { "username": "Sam Okafor", "icon_url": "https://randomuser.me/api/portraits/men/75.jpg", "role": "shelter operations" },
+    "dana": { "username": "Dana Kim", "icon_url": "https://randomuser.me/api/portraits/women/17.jpg", "role": "case worker" },
+    "leon": { "username": "Leon Carter", "icon_url": "https://randomuser.me/api/portraits/men/52.jpg", "role": "logistics" },
+    "aisha": { "username": "Aisha Rahman", "icon_url": "https://randomuser.me/api/portraits/women/33.jpg", "role": "nurse volunteer" },
+    "tomas": { "username": "Tomas Vega", "icon_url": "https://randomuser.me/api/portraits/men/41.jpg", "role": "community member" }
+  },
+  "channels": {
+    "help-available": [
+      { "author": "sam", "text": "Riverside Pharmacy donated a cooler with 12 vials of insulin (Humalog). We keep it refrigerated and can deliver anywhere near Springfield IL. Message me if a family needs it.", "purpose": "KEY offer: matches the urgent insulin need in the demo." },
+      { "author": "maria", "text": "We have 20 folding cots and 15 wool blankets left from last month's shelter. They are in the First Baptist church basement in Dayton OH, free to use any time.", "purpose": "Cots/blankets offer." },
+      { "author": "leon", "text": "I have a box truck and two volunteer drivers free on Saturday mornings around the Springfield area. Happy to help move donations or furniture.", "purpose": "Transport offer." },
+      { "author": "aisha", "text": "I am a registered nurse and can do free wound care, blood pressure checks, and medication questions on weekday evenings.", "purpose": "Skill offer, health." },
+      { "author": "jordan", "text": "My cousin can lend a 7kW portable generator for a week or two. He is near Cedar Rapids IA and can drop it off within an hour's drive.", "purpose": "Generator offer." },
+      { "author": "tomas", "text": "I can translate Spanish on weekday evenings, online or in person around Phoenix. Glad to help with intake interviews.", "purpose": "Interpretation offer, matches Spanish need." },
+      { "author": "dana", "text": "We have three spare bedrooms available for short term housing in Springfield, up to two weeks, for a family that lost their home.", "purpose": "Housing offer, matches housing need." },
+      { "author": "priya", "text": "A local store donated 200 winter coats in assorted sizes for kids and adults. Pickup in Dayton OH.", "purpose": "Winter coats offer, matches coat need before storm." },
+      { "author": "maria", "text": "We have baby formula and diapers in sizes 1 to 4 ready for pickup in Springfield. Please share with any new parents who need them.", "purpose": "Formula/diapers offer, matches formula need." },
+      { "author": "sam", "text": "The church kitchen can make about 50 hot meals a day this week. Let me know how many to prep and where to send them near Springfield.", "purpose": "Hot meals offer." },
+      { "author": "leon", "text": "There is free dry storage space, about 500 square feet, in a warehouse in Springfield if anyone needs to store donations.", "purpose": "Storage offer, matches storage need." },
+      { "author": "aisha", "text": "I put together a box of first aid kits and basic over the counter medicine. Can drop off wherever it is needed.", "purpose": "First aid supplies offer." }
+    ],
+    "help-needed": [
+      { "author": "dana", "text": "Still following up: two families from the 5th Street fire need diabetes supplies (test strips and insulin) in Springfield IL. This has been open for a few days now.", "purpose": "Historical need, shows the workspace has memory; insulin ties to Sam's offer." },
+      { "author": "jordan", "text": "A family of five who lost their apartment in the fire needs temporary housing in Springfield for about two weeks. Any leads?", "purpose": "Housing need, matches Dana's rooms." },
+      { "author": "dana", "text": "We need baby formula (size 2) and diapers for a newborn in Springfield. Mom ran out today.", "purpose": "Formula need, matches Maria's offer." },
+      { "author": "tomas", "text": "Looking for a Spanish speaking volunteer for a clinic intake this Thursday evening in Phoenix.", "purpose": "Spanish need, matches Tomas offer (community)." },
+      { "author": "sam", "text": "URGENT: we need a wheelchair accessible van in Boise ID today to get someone to a dialysis appointment. Anyone?", "purpose": "Urgent need with NO match: drives the escalation demo." },
+      { "author": "aisha", "text": "Before the storm hits, we need winter coats for about 12 kids ages 5 to 10 in Dayton. Sizes vary.", "purpose": "Coats need, matches Priya's coats." },
+      { "author": "leon", "text": "Opening an overflow shelter tonight in Springfield and we are short on warm blankets and cots. Can anyone spare some?", "purpose": "Blankets/cots need." },
+      { "author": "maria", "text": "Does anyone have space to store about 30 boxes of donations for a week? Running out of room in Springfield.", "purpose": "Storage need, matches Leon's warehouse." }
+    ],
+    "fundraising": [
+      { "author": "priya", "text": "Note for the grants file: we emailed the program officer at the Hillman Family Foundation back in April about the youth health project and never heard back. Someone should follow up before we send anything new.", "purpose": "KEY funder memory: prior contact with Hillman, cited in the demo." },
+      { "author": "priya", "text": "Good news, the Community Foundation of Greater Dayton awarded us 15,000 dollars for shelter supplies last quarter. The final report is due September 15, please gather photos.", "purpose": "Awarded funder history." },
+      { "author": "sam", "text": "Someone at the conference mentioned the Robert Wood Johnson Foundation funds emergency response work. Worth a proper look when we have time.", "purpose": "Untouched lead." },
+      { "author": "dana", "text": "The local Rotary Club gave us 2,000 dollars for the fire families this week. I will send a thank you note.", "purpose": "Small win history." },
+      { "author": "priya", "text": "We should apply for the FEMA disaster relief funding before the deadline this month. Who can own the application?", "purpose": "Grant discussion." },
+      { "author": "jordan", "text": "My employer matches donations up to 5,000 dollars. I can set that up if we point people to the right link.", "purpose": "Corporate match lead." },
+      { "author": "priya", "text": "Draft budget for the winter coat drive is ready. I need one person to review the numbers before Friday.", "purpose": "Ops noise-ish, fundraising context." },
+      { "author": "maria", "text": "Reminder that the Greater Dayton final report is due September 15. Please send me your program photos.", "purpose": "Reminder, ties to earlier award." }
+    ],
+    "general": [
+      { "author": "jordan", "text": "Thank you everyone for the amazing turnout at the food drive this weekend! You are all heroes.", "purpose": "Noise: gratitude, must stay silent." },
+      { "author": "maria", "text": "Heads up, the volunteer potluck moved to Thursday at 6pm, same place.", "purpose": "Noise: logistics." },
+      { "author": "sam", "text": "Does anyone know if the office printer got fixed? I need it for the flyers.", "purpose": "Noise: must NOT be read as a need." },
+      { "author": "dana", "text": "Please welcome our newest volunteer, Aisha, a nurse joining our health team!", "purpose": "Noise: welcome." },
+      { "author": "leon", "text": "The parking lot gets repaved next week, please use the street entrance.", "purpose": "Noise: facilities." },
+      { "author": "tomas", "text": "Happy birthday Maria! Coffee and cake in the break room at 3.", "purpose": "Noise: social." },
+      { "author": "sam", "text": "Update: the two 5th Street families are in temporary housing at the Red Lion motel as of last night. Case workers have their contact info.", "purpose": "Status update, not a new need." },
+      { "author": "maria", "text": "Reminder to log your volunteer hours in the shared sheet by Friday.", "purpose": "Noise: admin." },
+      { "author": "dana", "text": "Update: the winter storm warning is now in effect for Thursday night. Please check on elderly neighbors.", "purpose": "Status update with mild urgency, still not a need/offer." },
+      { "author": "jordan", "text": "The office wifi password changed this morning, ask Maria if you need it.", "purpose": "Noise: admin." }
+    ]
+  },
+  "live_demo_messages": {
+    "_note": "Do NOT seed these. Type them yourself on camera during the demo.",
+    "crisis_urgent_match": "URGENT: we need insulin for a displaced family near Springfield IL, their supply was lost in the fire and they are down to their last day. Anyone?",
+    "funder_prior_contact": "Just met someone from the Hillman Family Foundation at the gala, should we send them our new proposal?",
+    "funder_fresh": "Should we apply to the MacArthur Foundation for our community food program?",
+    "noise_test": "thank you all so much for everything this week"
+  }
+}

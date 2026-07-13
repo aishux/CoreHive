@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CoreHive — make app icon PNG</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: #0e0f13; color: #eef0f4; display: grid; place-items: center;
+    min-height: 100vh; margin: 0; text-align: center; }
+  .card { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
+    border-radius: 16px; padding: 30px 40px; }
+  canvas { border-radius: 20px; margin: 16px 0; width: 200px; height: 200px; }
+  button { background: #f5b301; color: #201700; border: 0; padding: 12px 26px;
+    border-radius: 10px; font-weight: 800; font-size: .95rem; cursor: pointer; margin: 4px; }
+  label { display: block; margin: 12px 0 6px; font-size: .85rem; color: #9aa3b2; }
+  select { padding: 8px; border-radius: 8px; }
+  p { color: #9aa3b2; font-size: .85rem; max-width: 360px; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h2>🐝 CoreHive app icon</h2>
+    <canvas id="c" width="512" height="512"></canvas>
+    <label>Background</label>
+    <select id="bg" onchange="draw()">
+      <option value="#17181e">Dark (recommended)</option>
+      <option value="#ffffff">White</option>
+      <option value="#FFF6E2">Honey cream</option>
+      <option value="transparent">Transparent</option>
+    </select>
+    <div>
+      <button onclick="download()">Download logo.png (512×512)</button>
+    </div>
+    <p>Use this for the Slack app icon: api.slack.com/apps → your app →
+    Basic Information → Display Information → App icon. 512×512 PNG.</p>
+  </div>
+<script>
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+let img = new Image();
+img.onload = draw;
+img.src = 'logo.svg';
+
+function draw() {
+  const bg = document.getElementById('bg').value;
+  ctx.clearRect(0, 0, 512, 512);
+  if (bg !== 'transparent') { ctx.fillStyle = bg; ctx.fillRect(0, 0, 512, 512); }
+  const pad = 66, w = 512 - pad * 2;
+  ctx.drawImage(img, pad, pad + 8, w, w * (290 / 300));
+}
+
+function download() {
+  const a = document.createElement('a');
+  a.download = 'logo.png';
+  a.href = canvas.toDataURL('image/png');
+  a.click();
+}
+</script>
+</body>
+</html>

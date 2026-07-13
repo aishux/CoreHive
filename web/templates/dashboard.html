@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — CoreHive{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1 class="page-title">Live board</h1>
+    <p class="muted">{{ org_name }} · powered by the same agent that runs in Slack
+      <span class="pulse" title="auto-refreshing"></span></p>
+  </div>
+</div>
+
+<div class="kpis" id="kpis">
+  <div class="kpi"><div class="kpi-num" data-k="open_needs">–</div><div class="kpi-label">Open needs</div></div>
+  <div class="kpi warn"><div class="kpi-num" data-k="urgent_unresolved">–</div><div class="kpi-label">Urgent, unresolved</div></div>
+  <div class="kpi good"><div class="kpi-num" data-k="matches_made">–</div><div class="kpi-label">Matches made</div></div>
+  <div class="kpi good"><div class="kpi-num" data-k="match_rate">–</div><div class="kpi-label">Match rate %</div></div>
+  <div class="kpi"><div class="kpi-num" data-k="offers_on_hand">–</div><div class="kpi-label">Offers on hand</div></div>
+  <div class="kpi"><div class="kpi-num" data-k="funders_tracked">–</div><div class="kpi-label">Funders tracked</div></div>
+  <div class="kpi good"><div class="kpi-num" data-k="double_contact_saves">–</div><div class="kpi-label">Double-contact saves</div></div>
+  <div class="kpi warn"><div class="kpi-num" data-k="escalations">–</div><div class="kpi-label">Escalations</div></div>
+</div>
+
+<div class="card">
+  <h2>Latest activity</h2>
+  <table class="list" id="feed">
+    <thead><tr><th>Type</th><th>What</th><th>Where</th><th>Status</th><th></th></tr></thead>
+    <tbody><tr><td colspan="5" class="muted">Loading…</td></tr></tbody>
+  </table>
+</div>
+
+<!-- ---------- floating voice agent ---------- -->
+<div id="va-fab" title="Talk to CoreHive">
+  <img src="{{ url_for('static', filename='logo.svg') }}" alt="Talk to CoreHive">
+  <span class="va-fab-mic">🎙️</span>
+</div>
+<div id="va-panel" class="hidden">
+  <div class="va-head">
+    <span class="va-title">
+      <img src="{{ url_for('static', filename='logo.svg') }}" alt="" class="va-logo">
+      CoreHive voice agent
+    </span>
+    <button id="va-close" class="ghost">✕</button>
+  </div>
+  <div id="va-status" class="va-status">Ready.</div>
+  <video id="va-video" class="hidden" autoplay muted playsinline></video>
+  <div id="va-log" class="va-log"></div>
+  <div class="va-controls">
+    <button id="va-mic" class="va-btn">🎙️ Start talking</button>
+    <button id="va-cam" class="va-btn ghost">📷 Camera</button>
+  </div>
+  <form id="va-text" class="va-textrow" onsubmit="return false">
+    <input id="va-input" placeholder="…or type your question" autocomplete="off">
+    <button class="va-btn">Send</button>
+  </form>
+  <div class="va-foot muted">Voice: Gemini Live · answers grounded in your Slack via Real-Time Search</div>
+</div>
+
+<script>
+  window.COREHIVE = {
+    geminiKey: {{ gemini_key | tojson }},
+    voiceModel: {{ voice_model | tojson }},
+    orgName: {{ org_name | tojson }},
+  };
+</script>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+<script type="module" src="{{ url_for('static', filename='voice.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,12 @@
+.env
+venv/
+.venv/
+__pycache__/
+*.pyc
+corehive.db
+.DS_Store
+DEMO_SCRIPT.md
+DEPLOY_GCLOUD.md
+SUBMISSION.md
+WEBSITE_GUIDE.md
+TESTCASES.md

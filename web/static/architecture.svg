@@ -1,0 +1,152 @@
+<svg viewBox="0 0 1680 950" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, Segoe UI, Roboto, Helvetica, sans-serif">
+  <defs>
+    <marker id="arw" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L7,3 L0,6 Z" fill="#9aa6b8"/>
+    </marker>
+    <style>
+      rect.surface{fill:#171a21;stroke:#39414f;stroke-width:1.5}
+      rect.stage{fill:#1e2634;stroke:#f5b301;stroke-width:2.5}
+      rect.req{fill:#f5b301;stroke:#d69a00;stroke-width:2}
+      rect.out{fill:#12201a;stroke:#2f7a46;stroke-width:1.75}
+      rect.ext{fill:#161b22;stroke:#48526a;stroke-width:1.5}
+      rect.pill{fill:#0e1015;stroke:#2a3140;stroke-width:1}
+      circle.badge{fill:#0e1015;stroke:#f5b301;stroke-width:2.5}
+      text{fill:#e9edf4}
+      .title{fill:#f5b301;font-size:32px;font-weight:800}
+      .sub{fill:#9aa6b8;font-size:16.5px}
+      .grp{fill:#7a8698;font-size:14px;font-weight:800;letter-spacing:2px}
+      .bdg{fill:#f5b301;font-size:15px;font-weight:800}
+      .h{font-size:17px;font-weight:800}
+      .hd{font-size:16.5px;font-weight:800;fill:#231900}
+      .b{font-size:14.5px;font-weight:700}
+      .bo{font-size:14.5px;font-weight:700;fill:#d7f0de}
+      .t{font-size:13.5px}
+      .td{font-size:13px;fill:#3f2f00}
+      .mut{fill:#9aa6b8;font-size:12.5px}
+      .og{fill:#a9d9ba;font-size:12.5px}
+      .hon{fill:#f5b301;font-size:13.5px;font-weight:700}
+      path.edge{stroke:#9aa6b8;stroke-width:2;fill:none}
+      path.dash{stroke:#6d7788;stroke-width:1.75;fill:none;stroke-dasharray:5 6}
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1680" height="950" fill="#0d0e12"/>
+
+  <text class="title" x="840" y="54" text-anchor="middle">🐝 CoreHive Architecture</text>
+  <text class="sub" x="840" y="86" text-anchor="middle">One AI engine: classify a message, search everything the team ever said in Slack, enrich with outside data, then act and cite the source.</text>
+
+  <!-- group labels -->
+  <text class="grp" x="160" y="176" text-anchor="middle">INPUTS</text>
+  <text class="grp" x="440" y="176" text-anchor="middle">CLASSIFY</text>
+  <text class="grp" x="700" y="176" text-anchor="middle">MATCH · SHARED ENGINE</text>
+  <text class="grp" x="960" y="176" text-anchor="middle">ENRICH</text>
+  <text class="grp" x="1220" y="176" text-anchor="middle">ACT</text>
+  <text class="grp" x="1520" y="176" text-anchor="middle">DELIVER</text>
+
+  <!-- ===================== INPUTS ===================== -->
+  <rect class="surface" x="40" y="250" width="240" height="192" rx="13"/>
+  <text class="b" x="60" y="278">Slack, where the team works</text>
+  <rect class="pill" x="60" y="290" width="200" height="30" rx="7"/><text class="t" x="72" y="310">Any message (auto-triage)</text>
+  <rect class="pill" x="60" y="326" width="200" height="30" rx="7"/><text class="t" x="72" y="346">/corehive command</text>
+  <rect class="pill" x="60" y="362" width="200" height="30" rx="7"/><text class="t" x="72" y="382">@CoreHive mention</text>
+  <rect class="pill" x="60" y="398" width="200" height="30" rx="7"/><text class="t" x="72" y="418">Slack AI Assistant pane</text>
+
+  <rect class="surface" x="40" y="460" width="240" height="158" rx="13"/>
+  <text class="b" x="60" y="488">Web app (login-gated)</text>
+  <rect class="pill" x="60" y="500" width="200" height="30" rx="7"/><text class="t" x="72" y="520">Voice agent · Gemini Live</text>
+  <rect class="pill" x="60" y="536" width="200" height="30" rx="7"/><text class="t" x="72" y="556">Camera: point and ask</text>
+  <rect class="pill" x="60" y="572" width="200" height="30" rx="7"/><text class="t" x="72" y="592">Live KPI dashboard</text>
+
+  <!-- ===================== STAGE 1: TRIAGE ===================== -->
+  <rect class="req" x="340" y="410" width="200" height="122" rx="13"/>
+  <text class="hd" x="440" y="452" text-anchor="middle">Triage Agent</text>
+  <text class="td" x="440" y="476" text-anchor="middle">Gemini classifies</text>
+  <text class="td" x="440" y="497" text-anchor="middle">need · offer · funder · noise</text>
+  <circle class="badge" cx="340" cy="410" r="16"/><text class="bdg" x="340" y="415" text-anchor="middle">1</text>
+  <rect class="surface" x="360" y="560" width="160" height="40" rx="10"/>
+  <text class="t" x="440" y="585" text-anchor="middle">noise: stay silent</text>
+
+  <!-- ===================== STAGE 2: MATCHING ===================== -->
+  <rect class="stage" x="600" y="410" width="200" height="122" rx="13"/>
+  <text class="h" x="700" y="448" text-anchor="middle">Matching Agent</text>
+  <text class="hon" x="700" y="472" text-anchor="middle">search_workspace()</text>
+  <text class="mut" x="700" y="493" text-anchor="middle">one call, both jobs</text>
+  <circle class="badge" cx="600" cy="410" r="16"/><text class="bdg" x="600" y="415" text-anchor="middle">2</text>
+
+  <rect class="req" x="560" y="206" width="280" height="108" rx="13"/>
+  <text class="hd" x="700" y="242" text-anchor="middle">Slack Real-Time Search API</text>
+  <text class="td" x="700" y="267" text-anchor="middle">assistant.search.context</text>
+  <text class="td" x="700" y="288" text-anchor="middle">searches every channel's history</text>
+
+  <!-- ===================== STAGE 3: DISCOVERY ===================== -->
+  <rect class="stage" x="860" y="410" width="200" height="122" rx="13"/>
+  <text class="h" x="960" y="460" text-anchor="middle">Discovery Agent</text>
+  <text class="mut" x="960" y="484" text-anchor="middle">outside context, on demand</text>
+  <circle class="badge" cx="860" cy="410" r="16"/><text class="bdg" x="860" y="415" text-anchor="middle">3</text>
+
+  <rect class="req" x="820" y="616" width="280" height="76" rx="13"/>
+  <text class="hd" x="960" y="650" text-anchor="middle">CoreHive MCP Server</text>
+  <text class="td" x="960" y="672" text-anchor="middle">Model Context Protocol</text>
+
+  <rect class="ext" x="812" y="734" width="120" height="50" rx="10"/><text class="t" x="872" y="764" text-anchor="middle">Grants.gov</text>
+  <rect class="ext" x="946" y="734" width="146" height="50" rx="10"/><text class="t" x="1019" y="764" text-anchor="middle">ProPublica 990s</text>
+  <rect class="ext" x="1106" y="734" width="118" height="50" rx="10"/><text class="t" x="1165" y="757" text-anchor="middle">Weather</text><text class="t" x="1165" y="775" text-anchor="middle">/ NWS</text>
+
+  <!-- ===================== STAGE 4: SYNTHESIS ===================== -->
+  <rect class="stage" x="1120" y="410" width="200" height="122" rx="13"/>
+  <text class="h" x="1220" y="456" text-anchor="middle">Synthesis Agent</text>
+  <text class="mut" x="1220" y="480" text-anchor="middle">merge, act, and</text>
+  <text class="mut" x="1220" y="499" text-anchor="middle">always cite the source</text>
+  <circle class="badge" cx="1120" cy="410" r="16"/><text class="bdg" x="1120" y="415" text-anchor="middle">4</text>
+
+  <rect class="surface" x="1120" y="616" width="200" height="66" rx="13"/>
+  <text class="b" x="1220" y="644" text-anchor="middle">SQLite store</text>
+  <text class="mut" x="1220" y="665" text-anchor="middle">needs · offers · funders</text>
+  <text class="mut" x="1220" y="704" text-anchor="middle">powers the web dashboard</text>
+
+  <!-- ===================== OUTPUTS ===================== -->
+  <rect class="out" x="1380" y="250" width="280" height="64" rx="12"/>
+  <text class="bo" x="1520" y="278" text-anchor="middle">Threaded reply</text><text class="og" x="1520" y="298" text-anchor="middle">+ Slack permalink</text>
+  <rect class="out" x="1380" y="332" width="280" height="64" rx="12"/>
+  <text class="bo" x="1520" y="360" text-anchor="middle">Shared Canvas board</text><text class="og" x="1520" y="380" text-anchor="middle">needs · offers · funders</text>
+  <rect class="out" x="1380" y="414" width="280" height="64" rx="12"/>
+  <text class="bo" x="1520" y="442" text-anchor="middle">Urgent escalation</text><text class="og" x="1520" y="462" text-anchor="middle">to #urgent-alerts</text>
+  <rect class="out" x="1380" y="496" width="280" height="64" rx="12"/>
+  <text class="bo" x="1520" y="524" text-anchor="middle">Cited funder summary</text><text class="og" x="1520" y="544" text-anchor="middle">internal + external, linked</text>
+  <rect class="out" x="1380" y="578" width="280" height="64" rx="12"/>
+  <text class="bo" x="1520" y="606" text-anchor="middle">Draft email to SMTP</text><text class="og" x="1520" y="626" text-anchor="middle">human-gated, never bulk</text>
+
+  <!-- ===================== EDGES (orthogonal) ===================== -->
+  <!-- inputs to triage -->
+  <path class="edge" d="M280 346 H312 V456 H334" marker-end="url(#arw)"/>
+  <path class="edge" d="M280 539 H312 V486 H334" marker-end="url(#arw)"/>
+  <!-- triage to noise -->
+  <path class="edge" d="M440 532 V560" marker-end="url(#arw)"/>
+  <!-- triage to matching -->
+  <path class="edge" d="M540 471 H594" marker-end="url(#arw)"/>
+  <!-- RTS double arrow -->
+  <path class="edge" d="M700 320 V404" marker-end="url(#arw)" marker-start="url(#arw)"/>
+  <text class="mut" x="716" y="368">query / results</text>
+  <!-- matching to discovery -->
+  <path class="edge" d="M800 471 H854" marker-end="url(#arw)"/>
+  <!-- discovery to MCP -->
+  <path class="edge" d="M960 532 V610" marker-end="url(#arw)"/>
+  <!-- MCP to externals -->
+  <path class="edge" d="M960 692 V712 H872 V730" marker-end="url(#arw)"/>
+  <path class="edge" d="M960 692 V730" marker-end="url(#arw)"/>
+  <path class="edge" d="M960 692 V712 H1165 V730" marker-end="url(#arw)"/>
+  <!-- discovery to synthesis -->
+  <path class="edge" d="M1060 471 H1114" marker-end="url(#arw)"/>
+  <!-- synthesis to store -->
+  <path class="edge" d="M1220 532 V610" marker-end="url(#arw)"/>
+  <!-- synthesis to outputs (shared right-angle bus at x=1352) -->
+  <path class="edge" d="M1320 471 H1352 V282 H1374" marker-end="url(#arw)"/>
+  <path class="edge" d="M1320 471 H1352 V364 H1374" marker-end="url(#arw)"/>
+  <path class="edge" d="M1320 471 H1374" marker-end="url(#arw)"/>
+  <path class="edge" d="M1320 471 H1352 V528 H1374" marker-end="url(#arw)"/>
+  <path class="edge" d="M1320 471 H1352 V610 H1374" marker-end="url(#arw)"/>
+
+  <!-- legend -->
+  <rect class="req" x="40" y="892" width="22" height="22" rx="6"/>
+  <text class="mut" x="72" y="908">Honey = the three Slack Agent Builder required technologies, all built on Slack: Slack AI (Gemini) · Slack Real-Time Search API · MCP server integration</text>
+</svg>

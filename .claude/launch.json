@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "corehive-web", "runtimeExecutable": "./venv/bin/python", "runtimeArgs": ["web/server.py"], "port": 5001 }
+  ]
+}

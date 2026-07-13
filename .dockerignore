@@ -1,0 +1,15 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.example
+.git/
+.gitignore
+.claude/
+seed/seed.py
+seed/simulate.py
+scratchpad/
+*.md
+# NOTE: corehive.db is intentionally NOT ignored — the dashboard ships with
+# the seeded snapshot so it shows real data on Cloud Run.

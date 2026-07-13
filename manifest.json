@@ -1,0 +1,94 @@
+{
+    "display_information": {
+        "name": "CoreHive",
+        "description": "Crisis coordination + fundraising memory for NGOs. Nothing posted in Slack gets lost.",
+        "background_color": "#4a2f1b",
+        "long_description": "CoreHive is a Slack agent for NGOs and mutual-aid networks. It watches your channels, classifies every message (need / offer / funding lead / noise), and runs one shared matching engine over your whole workspace history using Slack's Real-Time Search API. A request for insulin in one channel gets matched to an insulin offer posted weeks ago in another channel. A funder someone mentions gets cross-checked against every prior conversation so nobody duplicates outreach. External context (Grants.gov, ProPublica Nonprofit Explorer, National Weather Service) arrives through a dedicated MCP server. Every claim is cited with a Slack permalink."
+    },
+    "features": {
+        "app_home": {
+            "home_tab_enabled": false,
+            "messages_tab_enabled": true,
+            "messages_tab_read_only_enabled": false
+        },
+        "bot_user": {
+            "display_name": "CoreHive",
+            "always_online": true
+        },
+        "assistant_view": {
+            "assistant_description": "Ask CoreHive about open needs, available offers, funder history, or grant opportunities. Every answer cites the Slack message it came from.",
+            "suggested_prompts": [
+                {
+                    "title": "Open needs",
+                    "message": "What open needs do we have right now, and which ones are urgent?"
+                },
+                {
+                    "title": "Funder history",
+                    "message": "Which funders have we already contacted, and what happened?"
+                },
+                {
+                    "title": "Find grants",
+                    "message": "Find grant opportunities for emergency health supplies and disaster relief."
+                }
+            ]
+        },
+        "slash_commands": [
+            {
+                "command": "/corehive",
+                "description": "CoreHive: match needs & offers, find funders, show the board",
+                "usage_hint": "[need|offer|find-funders|board|status|help] free text",
+                "should_escape": false
+            }
+        ]
+    },
+    "oauth_config": {
+        "scopes": {
+            "user": [
+                "chat:write",
+                "search:read.public"
+            ],
+            "bot": [
+                "app_mentions:read",
+                "assistant:write",
+                "canvases:read",
+                "canvases:write",
+                "channels:history",
+                "channels:join",
+                "channels:read",
+                "chat:write",
+                "chat:write.customize",
+                "chat:write.public",
+                "commands",
+                "files:read",
+                "groups:history",
+                "groups:read",
+                "im:history",
+                "im:write",
+                "reactions:read",
+                "reactions:write",
+                "search:read.files",
+                "search:read.public",
+                "search:read.users",
+                "users:read"
+            ]
+        }
+    },
+    "settings": {
+        "event_subscriptions": {
+            "bot_events": [
+                "app_mention",
+                "assistant_thread_context_changed",
+                "assistant_thread_started",
+                "message.channels",
+                "message.im",
+                "reaction_added"
+            ]
+        },
+        "interactivity": {
+            "is_enabled": true
+        },
+        "org_deploy_enabled": false,
+        "socket_mode_enabled": true,
+        "token_rotation_enabled": false
+    }
+}

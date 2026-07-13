@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}CoreHive{% endblock %}</title>
+<link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='logo.svg') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<nav class="top">
+  <div class="brand">
+    <img src="{{ url_for('static', filename='logo.svg') }}" alt="" class="brand-logo">
+    <span>CoreHive</span>
+  </div>
+  <div class="nav-right">
+    {% if session.get('user_id') %}
+      <span class="who">Hi, {{ session.get('name') }}</span>
+      <a href="/">Dashboard</a>
+      {% if session.get('is_admin') %}<a href="/admin">Admin</a>{% endif %}
+      <a href="/password">Password</a>
+      <a href="/logout">Log out</a>
+    {% endif %}
+  </div>
+</nav>
+<main>{% block content %}{% endblock %}</main>
+{% block scripts %}{% endblock %}
+</body>
+</html>
